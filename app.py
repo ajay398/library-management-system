@@ -15,7 +15,6 @@ def home():
 @app.route("/login", methods=["POST", "GET"])
 def login():
     if request.method == 'POST':
-
         user_obj = User("", request.form["email"], request.form["password"])
         user = user_obj.login()
 
@@ -58,7 +57,7 @@ def admin_dashboard():
         return redirect(url_for("login"))
 
     if session.get("role") != "admin":
-        return "Access Denied!"
+        return "Access Denied!", 403
 
     issue_obj = IssueBook()
     return_requests = issue_obj.get_return_requests()
@@ -72,7 +71,7 @@ def user_dashboard():
         return redirect(url_for("login"))
 
     if session.get("role") != "user":
-        return "Access Denied"
+        return "Access Denied", 403
 
     issue_obj = IssueBook()
     issued_books = issue_obj.get_user_issued_books(session["user_id"])
@@ -92,7 +91,7 @@ def manage_books():
         return redirect(url_for("login"))
 
     if session.get("role") != "admin":
-        return "Access Denied"
+        return "Access Denied", 403
 
     book_obj = Book()
     books = book_obj.view_books()
@@ -105,8 +104,8 @@ def add_book():
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    if session["role"] != "admin":
-        return "Access Denied"
+    if session.get("role") != "admin":
+        return "Access Denied", 403
 
     if request.method == 'POST':
         book_obj = Book(
@@ -127,7 +126,7 @@ def update_book(book_id):
         return redirect(url_for("login"))
 
     if session.get("role") != "admin":
-        return "Access Denied"
+        return "Access Denied", 403
 
     book_obj = Book()
 
@@ -151,7 +150,7 @@ def delete_book(book_id):
         return redirect(url_for("login"))
 
     if session.get("role") != "admin":
-        return "Access Denied!"
+        return "Access Denied!", 403
 
     book_obj = Book()
     book_obj.delete_book(book_id)
@@ -165,7 +164,7 @@ def view_books():
         return redirect(url_for("login"))
 
     if session.get("role") != "user":
-        return "Access Denied"
+        return "Access Denied", 403
 
     book_obj = Book()
     books = book_obj.view_books()
@@ -179,7 +178,7 @@ def issue_requests():
         return redirect(url_for("login"))
 
     if session.get('role') != "admin":
-        return "Access Denied!"
+        return "Access Denied!", 403
 
     issue_obj = IssueBook()
     requests = issue_obj.get_all_requests()
@@ -189,6 +188,9 @@ def issue_requests():
 
 @app.route("/approve/<int:issue_id>")
 def approve(issue_id):
+    if "user_id" not in session or session.get("role") != "admin":
+        return "Access Denied!", 403
+
     issue = IssueBook()
     issue.approve_request(issue_id)
     return redirect(url_for("issue_requests"))
@@ -196,6 +198,9 @@ def approve(issue_id):
 
 @app.route("/deny/<int:issue_id>")
 def deny(issue_id):
+    if "user_id" not in session or session.get("role") != "admin":
+        return "Access Denied!", 403
+
     issue = IssueBook()
     issue.deny_request(issue_id)
     return redirect(url_for("issue_requests"))
@@ -203,6 +208,9 @@ def deny(issue_id):
 
 @app.route("/return-request/<int:issue_id>")
 def return_request(issue_id):
+    if "user_id" not in session or session.get("role") != "user":
+        return "Access Denied!", 403
+
     issue = IssueBook()
     issue.request_return(issue_id)
     return redirect(url_for("user_dashboard"))
@@ -210,6 +218,9 @@ def return_request(issue_id):
 
 @app.route("/approve-return/<int:issue_id>")
 def approve_return(issue_id):
+    if "user_id" not in session or session.get("role") != "admin":
+        return "Access Denied!", 403
+
     issue = IssueBook()
     issue.approve_return(issue_id)
     return redirect(url_for("admin_dashboard"))
@@ -217,6 +228,9 @@ def approve_return(issue_id):
 
 @app.route("/reject-return/<int:issue_id>")
 def reject_return(issue_id):
+    if "user_id" not in session or session.get("role") != "admin":
+        return "Access Denied!", 403
+
     issue = IssueBook()
     issue.reject_return(issue_id)
     return redirect(url_for("admin_dashboard"))
@@ -224,49 +238,49 @@ def reject_return(issue_id):
 
 @app.route("/request-book/<int:book_id>")
 def request_book(book_id):
+    if "user_id" not in session or session.get("role") != "user":
+        return "Access Denied!", 403
+
     issue = IssueBook(book_id, session["user_id"])
     issue.request_book()
     return redirect(url_for("view_books"))
 
-# add user in admin dashboard
+
 @app.route("/users")
 def users():
-
     if "user_id" not in session:
         return redirect(url_for("login"))
 
     if session.get("role") != "admin":
-        return "Access Denied"
+        return "Access Denied", 403
 
     user_obj = User("", "", "")
-    users = user_obj.get_all_users()
+    all_users = user_obj.get_all_users()
 
-    return render_template("users.html", users=users)
+    return render_template("users.html", users=all_users)
 
-# add book history 
+
 @app.route("/history")
 def history():
-
     if "user_id" not in session:
         return redirect(url_for("login"))
 
     if session.get("role") != "admin":
-        return "Access Denied"
+        return "Access Denied", 403
 
     issue_obj = IssueBook()
-    history = issue_obj.get_all_history()
+    book_history = issue_obj.get_all_history()
 
-    return render_template("history.html", history=history)
+    return render_template("history.html", history=book_history)
 
-# delete user 
+
 @app.route("/delete-user/<int:user_id>")
 def delete_user(user_id):
-
     if "user_id" not in session:
         return redirect(url_for("login"))
 
     if session.get("role") != "admin":
-        return "Access Denied"
+        return "Access Denied", 403
 
     user_obj = User("", "", "")
     message = user_obj.delete_user(user_id)
@@ -275,10 +289,9 @@ def delete_user(user_id):
 
     return redirect(url_for("users"))
 
-# user profile 
+
 @app.route("/profile", methods=["GET", "POST"])
 def profile():
-
     if "user_id" not in session:
         return redirect(url_for("login"))
 
@@ -298,6 +311,7 @@ def profile():
     user = user_obj.get_user_by_id(session["user_id"])
 
     return render_template("profile.html", user=user)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
