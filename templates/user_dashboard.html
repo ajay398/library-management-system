@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+
+<!-- 🔹 Navbar -->
+<nav class="navbar">
+    <div class="logo">📚 Library</div>
+
+    <ul class="nav-links">
+        <li><a href="{{ url_for('profile') }}">My Profile</a></li>
+        <li><a href="{{ url_for('view_books') }}">View Books</a></li>
+        <li><a href="{{ url_for('user_dashboard') }}">My Books</a></li>
+
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+
+    </ul>
+</nav>
+
+<!-- 🔹 Welcome Section -->
+<section class="dashboard">
+    <h1>Welcome {{ session['user_name'] }}</h1>
+    <p>Here are your issued books</p>
+</section>
+
+<!-- 🔹 Issued Books -->
+<section class="books-section">
+    <h2>📘 My Issued Books</h2>
+
+    <table>
+        <tr>
+            <th>Book</th>
+            <th>Status</th>
+            <th>Return Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% if issued_books %}
+            {% for issue in issued_books %}
+            <tr>
+                <td>{{ issue.title }}</td>
+                <td class="{{ issue.status }}">{{ issue.status }}</td>
+                <td>
+                    {{ issue.return_status if issue.return_status else "Not Requested" }}
+                </td>
+
+                <td>
+                    {% if issue.status == "Approved" and issue.return_status != "Pending" and issue.return_status != "Approved" %}
+                        <a class="btn" href="{{ url_for('return_request', issue_id=issue.issue_id) }}">
+                            Return Book
+                        </a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="4">No books issued yet</td>
+            </tr>
+        {% endif %}
+    </table>
+</section>
+
+</body>
+</html>

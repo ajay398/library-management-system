@@ -1,0 +1,100 @@
+/* Reset */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #333;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard section (FIXED) */
+.dashboard {
+    text-align: center;
+    padding: 40px 20px;
+    background: #555;
+    color: white;
+}
+
+/* Books section */
+.books-section {
+    width: 85%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #444;
+    color: white;
+}
+
+/* Status colors */
+.Pending {
+    color: orange;
+    font-weight: bold;
+}
+
+.Approved {
+    color: green;
+    font-weight: bold;
+}
+
+.Rejected {
+    color: red;
+    font-weight: bold;
+}
+
+/* Button */
+.btn {
+    background-color: blue;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: darkblue;
+}

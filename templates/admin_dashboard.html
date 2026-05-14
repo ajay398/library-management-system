@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+
+    <!-- 🔹 Navbar -->
+    <nav class="navbar">
+        <h2 class="logo">📚 Library Admin</h2>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('manage_books') }}">Manage Books</a></li>
+            <li><a href="{{ url_for('issue_requests') }}">Issue Requests</a></li>
+            <li><a href="{{ url_for('users') }}">Users</a></li>
+            <li><a href="{{ url_for('history') }}">History</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- 🔹 Dashboard -->
+    <section class="dashboard">
+        <!-- <h1>Welcome {{ session['user_name'] }}</h1> -->
+         <h1>Welcome <span class="admin-name">{{ session.get('user_name', 'Admin') }}</span></h1>
+        <p>Manage books, approve requests, and monitor users.</p>
+    </section>
+
+    <!-- 🔁 Return Requests -->
+    <section class="return-section">
+
+        <h2>🔁 Return Requests</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Book</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% if return_requests and return_requests|length > 0 %}
+                {% for req in return_requests %}
+                <tr>
+                    <td>{{ req.user_name }}</td>
+                    <td>{{ req.book_title }}</td>
+                    <td class="status">{{ req.return_status }}</td>
+
+                    <td>
+                        {% if req.return_status == "Pending" %}
+                        <a class="btn approve" href="{{ url_for('approve_return', issue_id=req.issue_id) }}">
+                            Approve
+                        </a>
+
+                        <a class="btn reject" href="{{ url_for('reject_return', issue_id=req.issue_id) }}">
+                            Reject
+                        </a>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="4">No return requests found</td>
+                </tr>
+                {% endif %}
+            </tbody>
+
+        </table>
+
+    </section>
+
+</body>
+
+</html>

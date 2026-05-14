@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Requests</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/issue_requests.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2>📋 Issue Requests</h2>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('manage_books') }}">Manage Books</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Table Section -->
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Book</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if requests and requests|length > 0 %}
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req.user_name }}</td>
+                    <td>{{ req.book_title }}</td>
+
+                    <td>
+                        <span class="status {{ req.status }}">
+                            {{ req.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if req.status == "Pending" %}
+
+                        <a href="{{ url_for('approve', issue_id=req.issue_id) }}" class="approve-btn"
+                            onclick="return confirm('Approve this request?')">
+                            Approve
+                        </a>
+
+                        <a href="{{ url_for('deny', issue_id=req.issue_id) }}" class="deny-btn"
+                            onclick="return confirm('Deny this request?')">
+                            Deny
+                        </a>
+
+                        {% else %}
+                        <span class="no-action">No Action</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+
+                {% else %}
+                <tr>
+                    <td colspan="4">No requests found</td>
+                </tr>
+                {% endif %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+
+</html>

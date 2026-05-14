@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>👤 My Profile</h2>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('user_dashboard') }}">Dashboard</a></li>
+        <li><a href="{{ url_for('view_books') }}">View Books</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="profile-container">
+
+    <h2>Welcome {{ user.name }}</h2>
+
+    <form method="POST" class="profile-form">
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ user.name }}" required>
+
+        <label>Email</label>
+        <input type="email" value="{{ user.email }}" disabled>
+
+        <button type="submit">Update Name</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

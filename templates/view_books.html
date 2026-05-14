@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Books</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/view_books.css') }}">
+</head>
+
+<body>
+
+    <!-- Title -->
+    <h2>📚 Available Books</h2>
+
+    <!-- Table Wrapper -->
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if books and books|length > 0 %}
+                    {% for book in books %}
+                    <tr>
+
+                        <td>{{ book.title }}</td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.category }}</td>
+
+                        <!-- Quantity Styling -->
+                        <td>
+                            {% if book.quantity == 0 %}
+                                <span class="out-stock">0</span>
+                            {% elif book.quantity < 3 %}
+                                <span class="low-stock">{{ book.quantity }}</span>
+                            {% else %}
+                                <span class="in-stock">{{ book.quantity }}</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Action -->
+                        <td>
+                            {% if book.quantity > 0 %}
+                                <a class="issue-btn"
+                                   href="{{ url_for('request_book', book_id=book.book_id) }}">
+                                   Issue Book
+                                </a>
+                            {% else %}
+                                <span class="out-stock">Out of Stock</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                {% else %}
+                    <tr>
+                        <td colspan="5">No books available</td>
+                    </tr>
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

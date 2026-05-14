@@ -1,0 +1,134 @@
+/* ===== RESET ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 15px 40px;
+    color: white;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #00d4ff;
+}
+
+/* ===== TABLE CONTAINER ===== */
+.table-container {
+    width: 90%;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* HEADER */
+thead {
+    background-color: #444;
+    color: white;
+}
+
+th {
+    padding: 12px;
+    text-align: center;
+}
+
+/* ROWS */
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* HOVER EFFECT */
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* ===== STATUS COLORS ===== */
+.status {
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.status.Pending {
+    background-color: orange;
+    color: white;
+}
+
+.status.Approved {
+    background-color: green;
+    color: white;
+}
+
+.status.Denied {
+    background-color: red;
+    color: white;
+}
+
+/* ===== BUTTONS ===== */
+.approve-btn {
+    padding: 6px 12px;
+    background-color: green;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+.approve-btn:hover {
+    background-color: darkgreen;
+}
+
+.deny-btn {
+    padding: 6px 12px;
+    background-color: red;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+.deny-btn:hover {
+    background-color: darkred;
+}
+
+/* NO ACTION TEXT */
+.no-action {
+    color: gray;
+    font-style: italic;
+}

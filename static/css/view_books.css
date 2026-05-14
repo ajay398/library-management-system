@@ -1,0 +1,79 @@
+/* ===== RESET ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* ===== TITLE ===== */
+h2 {
+    text-align: center;
+    margin-top: 30px;
+    color: #333;
+}
+
+/* ===== TABLE CONTAINER ===== */
+.table-wrapper {
+    width: 90%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* HEADER */
+th {
+    background-color: #333;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+/* BODY */
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ROW HOVER */
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* ===== BUTTON ===== */
+.issue-btn {
+    padding: 6px 12px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.issue-btn:hover {
+    background-color: #0056b3;
+}
+
+/* ===== STOCK STATUS ===== */
+.out-stock {
+    color: red;
+    font-weight: bold;
+}
+
+.low-stock {
+    color: orange;
+    font-weight: bold;
+}
+
+.in-stock {
+    color: green;
+    font-weight: bold;
+}

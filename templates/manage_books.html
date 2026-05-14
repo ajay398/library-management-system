@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Books</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/manage_books.css') }}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2>📚 Manage Books</h2>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('logout')}}">Logout</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Add Book Button -->
+    <div class="top-section">
+        <a href="{{ url_for('add_book') }}" class="add-btn">
+            Add New Book
+        </a>
+    </div>
+
+    <!-- Books Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.book_id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.category }}</td>
+                    <td>{{ book.quantity }}</td>
+                    <td>
+                        <a href="{{ url_for('update_book',book_id=book.book_id) }}" class="update-btn">
+                            Update
+                        </a>
+                        <a href="{{ url_for('delete_book', book_id=book.book_id) }}" class="delete-btn"
+                            onclick="return confirm('Are you sure you want to delete this book?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>
